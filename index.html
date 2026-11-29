@@ -24,9 +24,6 @@
           border-radius:8px; font-size:16px;}
   .result b{font-size:24px; color:var(--blue); white-space:nowrap;}
   .result .note{display:block; margin-top:4px; font-size:12px; color:#666; font-weight:normal;}
-  .cta{display:block; margin-top:14px; padding:14px; text-align:center; background:var(--blue);
-       color:#fff; text-decoration:none; border-radius:8px; font-size:16px; font-weight:bold;}
-  .cta:hover{background:#144a91;}
   @media(max-width:480px){ .calc .row{flex-direction:column;} }
 </style>
 </head>
@@ -54,24 +51,19 @@
   </select>
 
   <label>Дополнительно</label>
-  <div class="opt"><input type="checkbox" id="opt45" onchange="calc()"><span>)</span></div>
-  <input type="number" id="len45" min="0" max="100" step="0.5" value="0" style="width:120px; display:none;" oninput="calc()">
-  <div class="opt"><input type="checkbox" id="optDrain" onchange="calc()"><span>Трап в душе (+ 3 500 ₽)</span></div>
-  <div class="opt"><input type="checkbox" id="optGrout" onchange="calc()"><span>Затирка швов эпоксидной затиркой (+ 900 ₽/м²)</span></div>
+  <div class="opt"><input type="checkbox" id="optDrain" onchange="calc()"><span>Трап в душе (+ 5 000 ₽)</span></div>
+  <div class="opt"><input type="checkbox" id="optGrout" onchange="calc()"><span>Затирка швов (+ 400 ₽/м²)</span></div>
 
   <div class="result">
     Примерная стоимость: <b id="total">0 ₽</b>
     <span class="note">Материал и расходники считаются отдельно. Итог уточняем на замере.</span>
   </div>
 
- <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
-  <!-- Заявка в Яндекс Бизнесе -->
-  <a href="https://yandex.ru/business/widget/request/company/94822900546" target="_blank" style="padding: 14px 24px; background-color: #007bff; color: #ffffff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600;">Оставить заявку в Яндекс Бизнесе</a>
-
-  <!-- Позвонить -->
-  <a href="tel:+79990000000" target="_blank" style="padding: 14px 24px; background-color: #28a745; color: #ffffff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600;">Позвонить мастеру</a>
+  <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+    <a href="https://yandex.ru/business/widget/request/company/94822900546" target="_blank" style="padding:14px 24px; background-color:#007bff; color:#ffffff; text-align:center; text-decoration:none; border-radius:8px; font-weight:600;">Оставить заявку в Яндекс Бизнесе</a>
+    <a href="tel:+79275343714" style="padding:14px 24px; background-color:#28a745; color:#ffffff; text-align:center; text-decoration:none; border-radius:8px; font-weight:600;">Позвонить мастеру</a>
+  </div>
 </div>
-
 
 <script>
 // ====== ВАШИ РАСЦЕНКИ — просто поменяйте цифры здесь ======
@@ -82,7 +74,7 @@ var RATES = {
   apron_full: 1700   // санузел целиком, руб/м2
 };
 var DRAIN = 5000;      // трап, руб
-var EPOXY = 400;       //  затирка, руб/м2
+var EPOXY = 400;       // затирка, руб/м2
 // ==========================================================
 
 function fmt(n){
@@ -94,12 +86,6 @@ function calc(){
   var tileK = parseFloat(document.getElementById("tile").value) || 1;
   var total = area * RATES[place] * tileK;
 
-  if (document.getElementById("opt45").checked){
-    document.getElementById("len45").style.display = "inline-block";
-    total += (parseFloat(document.getElementById("len45").value) || 0) * CUT45;
-  } else {
-    document.getElementById("len45").style.display = "none";
-  }
   if (document.getElementById("optDrain").checked) total += DRAIN;
   if (document.getElementById("optGrout").checked) total += area * EPOXY;
 
