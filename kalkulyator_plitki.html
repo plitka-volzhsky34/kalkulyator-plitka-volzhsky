@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор стоимости укладки плитки</title>
+<style>
+  :root{
+    --blue:#1a5fb4; --dark:#2d2a26; --bg:#f6f4f0; --card:#ffffff;
+  }
+  *{box-sizing:border-box; font-family:Arial, Helvetica, sans-serif;}
+  .calc{max-width:560px; margin:0 auto; padding:24px 20px; background:var(--card);
+        border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,.08); color:var(--dark);}
+  .calc h2{margin:0 0 6px; font-size:22px;}
+  .calc p.hint{margin:0 0 18px; font-size:13px; color:#777;}
+  .calc label{display:block; font-size:14px; font-weight:bold; margin:16px 0 6px;}
+  .calc input[type=number], .calc select{
+    width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px; font-size:15px; background:#fafafa;}
+  .calc .row{display:flex; gap:10px;}
+  .calc .row > div{flex:1;}
+  .opt{display:flex; align-items:center; gap:8px; margin:6px 0; font-size:14px;}
+  .opt input{width:18px; height:18px;}
+  .result{margin-top:20px; padding:16px; background:#eef3fa; border-left:4px solid var(--blue);
+          border-radius:8px; font-size:16px;}
+  .result b{font-size:24px; color:var(--blue); white-space:nowrap;}
+  .result .note{display:block; margin-top:4px; font-size:12px; color:#666; font-weight:normal;}
+  .cta{display:block; margin-top:14px; padding:14px; text-align:center; background:var(--blue);
+       color:#fff; text-decoration:none; border-radius:8px; font-size:16px; font-weight:bold;}
+  .cta:hover{background:#144a91;}
+  @media(max-width:480px){ .calc .row{flex-direction:column;} }
+</style>
+</head>
+<body>
+
+<div class="calc" id="tileCalc">
+  <h2>Рассчитайте примерную стоимость укладки плитки</h2>
+  <p class="hint">Ориентировочный расчёт. Точная смета — после бесплатного замера.</p>
+
+  <label>Что облицовываем?</label>
+  <select id="place" onchange="calc()">
+    <option value="walls" selected>Стены в санузле / на кухне</option>
+    <option value="floor">Пол</option>
+    <option value="apron">Фартук на кухне</option>
+    <option value="apron_full">Пол + стены (санузел целиком)</option>
+  </select>
+
+  <label>Площадь, м²</label>
+  <input type="number" id="area" min="0.5" max="200" step="0.5" value="4" oninput="calc()">
+
+  <label>Тип плитки</label>
+  <select id="tile" onchange="calc()">
+    <option value="1" selected>Кафель / стандартный керамогранит</option>
+    <option value="1.5">Мозаика / мелкий формат</option>
+  </select>
+
+  <label>Дополнительно</label>
+  <div class="opt"><input type="checkbox" id="opt45" onchange="calc()"><span>)</span></div>
+  <input type="number" id="len45" min="0" max="100" step="0.5" value="0" style="width:120px; display:none;" oninput="calc()">
+  <div class="opt"><input type="checkbox" id="optDrain" onchange="calc()"><span>Трап в душе (+ 3 500 ₽)</span></div>
+  <div class="opt"><input type="checkbox" id="optGrout" onchange="calc()"><span>Затирка швов эпоксидной затиркой (+ 900 ₽/м²)</span></div>
+
+  <div class="result">
+    Примерная стоимость: <b id="total">0 ₽</b>
+    <span class="note">Материал и расходники считаются отдельно. Итог уточняем на замере.</span>
+  </div>
+
+ <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+  <!-- Заявка в Яндекс Бизнесе -->
+  <a href="https://yandex.ru/business/widget/request/company/94822900546" target="_blank" style="padding: 14px 24px; background-color: #007bff; color: #ffffff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600;">Оставить заявку в Яндекс Бизнесе</a>
+
+  <!-- Позвонить -->
+  <a href="tel:+79990000000" target="_blank" style="padding: 14px 24px; background-color: #28a745; color: #ffffff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600;">Позвонить мастеру</a>
+</div>
+
+
+<script>
+// ====== ВАШИ РАСЦЕНКИ — просто поменяйте цифры здесь ======
+var RATES = {
+  walls:      1600,  // стены, руб/м2
+  floor:      1800,  // пол, руб/м2
+  apron:      2000,  // фартук, руб/м2 (мелкая работа)
+  apron_full: 1700   // санузел целиком, руб/м2
+};
+var DRAIN = 5000;      // трап, руб
+var EPOXY = 400;       //  затирка, руб/м2
+// ==========================================================
+
+function fmt(n){
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+}
+function calc(){
+  var place = document.getElementById("place").value;
+  var area  = parseFloat(document.getElementById("area").value) || 0;
+  var tileK = parseFloat(document.getElementById("tile").value) || 1;
+  var total = area * RATES[place] * tileK;
+
+  if (document.getElementById("opt45").checked){
+    document.getElementById("len45").style.display = "inline-block";
+    total += (parseFloat(document.getElementById("len45").value) || 0) * CUT45;
+  } else {
+    document.getElementById("len45").style.display = "none";
+  }
+  if (document.getElementById("optDrain").checked) total += DRAIN;
+  if (document.getElementById("optGrout").checked) total += area * EPOXY;
+
+  document.getElementById("total").textContent = fmt(Math.round(total));
+}
+calc();
+</script>
+</body>
+</html>
