@@ -13,10 +13,10 @@
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i]=m[i]||function(){(m[i].a=m[i].a||).push(arguments)};
         m[i].l=1*new Date();
         for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114837957', 'ym');
 
     ym(114837957, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
@@ -50,6 +50,8 @@
   .result { margin-top: 20px; background: #eef3fb; border-left: 4px solid #3d6dd6; border-radius: 8px; padding: 14px 16px; }
   .result .sum { font-size: 26px; font-weight: bold; color: #2b5bbd; }
   .result .note { font-size: 13px; color: #666; margin-top: 4px; }
+  .result .cta { margin-top: 10px; font-size: 15px; font-weight: bold; }
+  .trust { margin-top: 14px; padding: 10px 12px; background: #f0f8f1; border-radius: 8px; text-align: center; font-size: 14px; color: #2e7d32; }
   .btns { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
   .btn { display: block; text-align: center; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 17px; text-decoration: none; }
   .btn-blue { background: #1a73e8; color: #fff; }
@@ -100,7 +102,12 @@
   <div class="result">
     Примерная стоимость: <span class="sum" id="total">6 400 ₽</span>
     <div class="note">Материал и расходники считаются отдельно. Итог уточняем на замере.</div>
+    <!-- Подводка под ценой: закрывает возражение "а цифра не изменится?" -->
+    <div class="cta">Нравится цифра? Закрепим её на бесплатном замере — приеду, посчитаю точно и без сюрпризов.</div>
   </div>
+
+  <!-- Полоска доверия: снимает страхи ДО кнопок -->
+  <div class="trust">Бесплатный замер · Договор · Работаю по Волжскому</div>
 
   <div class="btns">
     <a class="btn btn-blue" href="https://yandex.ru/business/widget/request/company/94822900546" target="_blank" rel="noopener">Оставить заявку</a>
@@ -108,8 +115,6 @@
     <a class="btn btn-wa" href="https://wa.me/79608848249" target="_blank" rel="noopener">Написать в WhatsApp</a>
   </div>
 
-  <!-- Блок фото: если в репозитории лежат work.jpg, work1.jpg и т.д. —
-       подставьте правильные имена в src ниже. Лишние строки удалите. -->
   <div class="photos">
     <h2>Примеры работ</h2>
     <div class="photo-row">
